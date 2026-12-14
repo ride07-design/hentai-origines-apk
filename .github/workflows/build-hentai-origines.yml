@@ -1,0 +1,32 @@
+name: Build Hentai Origines APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout extensions source
+        uses: actions/checkout@v4
+        with:
+          repository: keiyoushi/extensions-source
+          ref: main
+          path: extensions-source
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Build Hentai Origines
+        working-directory: extensions-source
+        run: ./gradlew :src:fr:hentaiorigines:assembleDebug --no-daemon
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Hentai-Origines-APK
+          path: extensions-source/src/fr/hentaiorigines/build/outputs/apk/debug/*.apk
